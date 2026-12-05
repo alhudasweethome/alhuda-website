@@ -1,1 +1,46 @@
-{"tagline":"","mission":"","contact":{"phone":"","whatsapp":"","email":"","address":"","hours":"","mapEmbed":"","formKey":""},"social":{"facebook":"","instagram":"","tiktok":"","youtube":""},"stats":{"total":"","boys":"","girls":"","school":"","quran":"","staff":""},"owner":{"name":"","photo":"","message":""},"bank":{"bankName":"","accountTitle":"","accountNumber":"","iban":"","jazzcash":"","easypaisa":"","qr":"","receiptContact":""},"certificates":[],"personalities":[],"photos":[],"videos":[]}
+{
+  "contact": {
+    "phone": "",
+    "whatsapp": "",
+    "email": "",
+    "address": "",
+    "hours": "",
+    "mapEmbed": "",
+    "formKey": ""
+  },
+  "photos": [],
+  "mission": "",
+  "personalities": [],
+  "social": {
+    "facebook": "",
+    "instagram": "",
+    "tiktok": "",
+    "youtube": ""
+  },
+  "tagline": "",
+  "owner": {
+    "name": "",
+    "photo": "",
+    "message": ""
+  },
+  "videos": [],
+  "certificates": [],
+  "bank": {
+    "bankName": "",
+    "accountTitle": "",
+    "accountNumber": "",
+    "iban": "",
+    "jazzcash": "",
+    "easypaisa": "",
+    "qr": "",
+    "receiptContact": ""
+  },
+  "stats": {
+    "total": "999",
+    "boys": "",
+    "girls": "",
+    "school": "",
+    "quran": "",
+    "staff": ""
+  }
+}
