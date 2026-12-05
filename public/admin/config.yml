@@ -1,8 +1,7 @@
 backend:
   name: github
-  repo: YOUR-GITHUB-USER/alhuda-website
-  branch: main
-  base_url: https://YOUR-AUTH-PROXY.workers.dev
+  repo: alhudasweethome/alhuda-website
+  base_url: https://sveltia-cms-auth.alhudasweethome.workers.dev
 media_folder: public/uploads
 public_folder: /uploads
 collections:
