@@ -1,0 +1,63 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+import { tr, L, pick } from '../i18n.js';
+import { digits } from '../lib/util.js';
+const { title, lang = 'en' } = Astro.props;
+const t = tr(lang), l = (p) => L(lang, p), rtl = lang === 'ur';
+const c = site.contact, s = site.social;
+const desc = rtl ? 'الہدیٰ سویٹ ہوم، فیصل آباد میں یتیم بچوں کی کفالت اور تعلیم کا ادارہ۔' : 'Al-Huda Sweet Home, an orphanage in Faisalabad caring for and educating children.';
+const path = Astro.url.pathname;
+const enPath = path.replace(/^\/ur(?=\/|$)/, '') || '/';
+const urPath = '/ur' + enPath;
+const origin = Astro.site?.origin ?? '';
+const name = t('Al-Huda Sweet Home');
+const tel = digits(c.phone), wa = digits(c.whatsapp);
+const links = [['/', 'Home'], ['/gallery/', 'Gallery'], ['/certificates/', 'Certificates'], ['/contact/', 'Contact']];
+const fullTitle = title ? `${title} | ${name}` : name;
+---
+<!doctype html>
+<html lang={lang} dir={rtl ? 'rtl' : 'ltr'}>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{fullTitle}</title>
+<meta name="description" content={desc}>
+<meta name="theme-color" content="#14532D">
+<link rel="canonical" href={origin + path}>
+<link rel="alternate" hreflang="en" href={origin + enPath}><link rel="alternate" hreflang="ur" href={origin + urPath}>
+<meta property="og:type" content="website"><meta property="og:title" content={fullTitle}><meta property="og:description" content={desc}>
+<meta property="og:locale" content={rtl ? 'ur_PK' : 'en_US'}><meta property="og:image" content={origin + '/icon-512.png'}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<a class="skip" href="#main">{rtl ? 'مواد پر جائیں' : 'Skip to content'}</a>
+<div class="top"><div class="w">
+  <span><a href={tel ? `tel:+${tel}` : '#'}>{t('Call')} <bdi>{c.phone || '[PHONE NUMBER]'}</bdi></a> · <a href={wa ? `https://wa.me/${wa}` : '#'}>{t('WhatsApp')}</a></span>
+  <span class="top-r"><a href={l('/contact/')}>{t('Contact Us')}</a><a class="btn" href={l('/donate/')}>{t('Donate Now')}</a></span>
+</div></div>
+<header class="nav"><div class="w">
+  <a class="brand" href={l('/')}><img src="/logo.svg" width="44" height="44" alt="">{name}</a>
+  <nav>{links.map(([h, k]) => <a href={l(h)}>{t(k)}</a>)}
+    <a href={rtl ? enPath : urPath} lang={rtl ? 'en' : 'ur'} hreflang={rtl ? 'en' : 'ur'} style="font-weight:600">{rtl ? 'English' : 'اردو'}</a></nav>
+  <a class="btn" href={l('/donate/')}>{t('Donate')}</a>
+</div></header>
+<main id="main"><slot /></main>
+<footer><div class="w g" style="padding-top:40px;padding-bottom:40px">
+  <div><strong>{name}</strong><br>{pick(c, 'address', lang) || '[ADDRESS]'}, {t('Faisalabad')}<br>{pick(c, 'hours', lang) || '[VISITING HOURS]'}</div>
+  <div><strong>{t('Contact')}</strong><br>{t('Phone')}: <bdi>{c.phone || '[PHONE NUMBER]'}</bdi><br>{t('WhatsApp')}: <bdi>{c.whatsapp || '[WHATSAPP NUMBER]'}</bdi><br>{t('Email')}: <bdi>{c.email || '[EMAIL]'}</bdi></div>
+  <div><strong>{t('Follow us')}</strong><br><a href={s.facebook || '#'}>Facebook</a> · <a href={s.instagram || '#'}>Instagram</a> · <a href={s.tiktok || '#'}>TikTok</a> · <a href={s.youtube || '#'}>YouTube</a></div>
+</div></footer>
+<dialog id="zoom"><img alt=""></dialog>
+<script is:inline>
+document.addEventListener('click', async (e) => {
+  const cp = e.target.closest('[data-copy]');
+  if (cp) { await navigator.clipboard.writeText(cp.dataset.copy); const t = cp.textContent; cp.textContent = cp.dataset.done || 'Copied'; setTimeout(() => cp.textContent = t, 1500); return; }
+  const im = e.target.closest('img[data-zoom]');
+  if (im) { const d = document.getElementById('zoom'); d.querySelector('img').src = im.src; d.showModal(); return; }
+  if (e.target.id === 'zoom') e.target.close();
+});
+</script>
+</body></html>

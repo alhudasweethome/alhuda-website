@@ -1,0 +1,29 @@
+---
+import { tr, L, pick } from '../i18n.js';
+const lang = Astro.props.lang || 'en';
+const t = tr(lang);
+const l = (p) => L(lang, p);
+import Layout from '../layouts/Layout.astro';
+import Img from '../components/Img.astro';
+import site from '../data/site.json';
+import { digits } from '../lib/util.js';
+const b = site.bank;
+const bank = [[t(`BANK NAME`), b.bankName], [t(`ACCOUNT TITLE`), b.accountTitle], [t(`ACCOUNT NUMBER`), b.accountNumber], ['IBAN', b.iban]];
+const wallets = [[t(`JAZZCASH`), b.jazzcash], [t(`EASYPAISA`), b.easypaisa]];
+const wa = digits(site.contact.whatsapp);
+---
+<Layout lang={lang} title={t(`Donate`)}>
+<section class="hero"><div class="w" style="display:block;padding-top:56px;padding-bottom:56px"><h1>{t(`Donate to Al-Huda Sweet Home`)}</h1><p style="max-width:620px;margin:0">{t(`Every contribution goes to food, education and care for our children.`)}</p></div></section>
+<section class="sec"><div class="w g" style="align-items:start">
+  <div class="card"><h2 style="font-size:22px">{t(`Bank Transfer`)}</h2>
+    {bank.map(([l, v]) => <div class="row"><div><div class="lbl">{l}</div><div class="val">{v || `[${l}]`}</div></div><button class="cp" type="button" data-copy={v} data-done={t(`Copied`)} disabled={!v}>{t(`Copy`)}</button></div>)}</div>
+  <div class="card" style="text-align:center"><h2 style="font-size:22px">{t(`Scan to Donate`)}</h2>
+    <Img src={b.qr} label="QR CODE IMAGE" alt="Donation QR code" style="width:220px;height:220px;margin:16px auto;display:flex;object-fit:contain" />
+    <p class="t">{t(`Scan with your banking app or Raast.`)}</p></div>
+  <div class="card"><h2 style="font-size:22px">{t(`Mobile Wallets`)}</h2>
+    {wallets.map(([l, v]) => <div class="row"><div><div class="lbl">{l}</div><div class="val">{v || '[03XX-XXXXXXX]'}</div></div><button class="cp" type="button" data-copy={v} data-done={t(`Copied`)} disabled={!v}>{t(`Copy`)}</button></div>)}</div>
+</div></section>
+<section style="background:#fff;text-align:center"><div class="w" style="padding-top:56px;padding-bottom:56px"><h2>{t(`After you donate`)}</h2>
+  <p class="lead" style="margin:0 auto 24px">{t(`Send your receipt on WhatsApp so we can confirm and thank you.`)}{b.receiptContact ? ` ${t('Confirmed by')}: ${b.receiptContact}.` : ''}</p>
+  <a class="btn" href={wa ? `https://wa.me/${wa}` : '#'}>{t(`Send Receipt on WhatsApp`)}</a></div></section>
+</Layout>

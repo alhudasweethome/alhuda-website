@@ -1,0 +1,15 @@
+---
+import { tr, L, pick } from '../i18n.js';
+const lang = Astro.props.lang || 'en';
+const t = tr(lang);
+const l = (p) => L(lang, p);
+import Layout from '../layouts/Layout.astro';
+import Img from '../components/Img.astro';
+import site from '../data/site.json';
+const certs = site.certificates.length ? site.certificates : [{ title: 'Registration certificate' }, { title: 'Tax exemption' }, { title: 'Government approval' }];
+---
+<Layout lang={lang} title={t(`Certificates`)}>
+<section class="sec"><div class="w"><h2>{t(`Registered and Trusted`)}</h2><p class="lead">{t(`Select a certificate to view it in full size.`)}</p>
+  <div class="g cards">{certs.map((c) => <figure style="margin:0"><Img src={c.image} alt={c.title} label={`CERTIFICATE: ${c.title}`} zoom /><figcaption class="t">{c.title}</figcaption></figure>)}</div>
+</div></section>
+</Layout>

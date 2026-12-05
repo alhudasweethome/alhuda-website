@@ -1,0 +1,21 @@
+---
+import { tr, L, pick } from '../i18n.js';
+const lang = Astro.props.lang || 'en';
+const t = tr(lang);
+const l = (p) => L(lang, p);
+import Layout from '../layouts/Layout.astro';
+import Img from '../components/Img.astro';
+import site from '../data/site.json';
+import { ytId } from '../lib/util.js';
+const videos = site.videos.filter((v) => ytId(v.url));
+const photos = site.photos.length ? site.photos : Array.from({ length: 6 }, () => ({}));
+---
+<Layout lang={lang} title={t(`Gallery`)}>
+<section class="sec"><div class="w"><h2>{t(`Videos`)}</h2><p class="lead">{t(`Watch life at Al-Huda Sweet Home.`)}</p>
+  <div class="g">{videos.length
+    ? videos.map((v) => <div><iframe class="vid" src={`https://www.youtube-nocookie.com/embed/${ytId(v.url)}`} title={v.title || 'Video'} loading="lazy" allowfullscreen></iframe><p class="t">{v.title}</p></div>)
+    : [1, 2].map(() => <div class="ph vid">[YOUTUBE VIDEO]</div>)}</div>
+  <h2 style="margin-top:64px">{t(`Photos`)}</h2><p class="lead">{t(`Select a photo to enlarge it.`)}</p>
+  <div class="g pics">{photos.map((p) => <figure style="margin:0"><Img src={p.image} alt={p.caption} label="PHOTO" zoom />{p.caption && <figcaption class="t">{p.caption}</figcaption>}</figure>)}</div>
+</div></section>
+</Layout>

@@ -1,0 +1,103 @@
+backend:
+  name: github
+  repo: YOUR-GITHUB-USER/alhuda-website
+  branch: main
+  base_url: https://YOUR-AUTH-PROXY.workers.dev
+media_folder: public/uploads
+public_folder: /uploads
+collections:
+  - name: site
+    label: Website content
+    files:
+      - name: site
+        label: All content
+        file: src/data/site.json
+        fields:
+          - { name: tagline, label: Tagline, widget: string, required: false }
+          - { name: mission, label: Mission line, widget: text, required: false }
+          - { name: mission_ur, label: Mission line (Urdu), widget: text, required: false }
+          - name: contact
+            label: Contact
+            widget: object
+            fields:
+              - { name: phone, label: Phone, widget: string, required: false }
+              - { name: whatsapp, label: "WhatsApp with country code, e.g. 923001234567", widget: string, required: false }
+              - { name: email, label: Email, widget: string, required: false }
+              - { name: address, label: Address, widget: string, required: false }
+              - { name: address_ur, label: Address (Urdu), widget: string, required: false }
+              - { name: hours, label: Visiting hours, widget: string, required: false }
+              - { name: hours_ur, label: Visiting hours (Urdu), widget: string, required: false }
+              - { name: mapEmbed, label: Google Maps embed URL, widget: string, required: false }
+              - { name: formKey, label: Contact form key (from web3forms.com), widget: string, required: false }
+          - name: social
+            label: Social links
+            widget: object
+            fields:
+              - { name: facebook, label: Facebook URL, widget: string, required: false }
+              - { name: instagram, label: Instagram URL, widget: string, required: false }
+              - { name: tiktok, label: TikTok URL, widget: string, required: false }
+              - { name: youtube, label: YouTube URL, widget: string, required: false }
+          - name: stats
+            label: Students strength
+            widget: object
+            fields:
+              - { name: total, label: Total children, widget: string, required: false }
+              - { name: boys, label: Boys, widget: string, required: false }
+              - { name: girls, label: Girls, widget: string, required: false }
+              - { name: school, label: In school, widget: string, required: false }
+              - { name: quran, label: In Quran/Hifz classes, widget: string, required: false }
+              - { name: staff, label: Staff, widget: string, required: false }
+          - name: owner
+            label: Founder
+            widget: object
+            fields:
+              - { name: name, label: Name, widget: string, required: false }
+              - { name: name_ur, label: Name (Urdu), widget: string, required: false }
+              - { name: photo, label: Portrait, widget: image, required: false }
+              - { name: message, label: Message, widget: text, required: false }
+              - { name: message_ur, label: Message (Urdu), widget: text, required: false }
+          - name: bank
+            label: Donation details
+            widget: object
+            fields:
+              - { name: bankName, label: Bank name, widget: string, required: false }
+              - { name: accountTitle, label: Account title, widget: string, required: false }
+              - { name: accountNumber, label: Account number, widget: string, required: false }
+              - { name: iban, label: IBAN, widget: string, required: false }
+              - { name: jazzcash, label: JazzCash number, widget: string, required: false }
+              - { name: easypaisa, label: Easypaisa number, widget: string, required: false }
+              - { name: qr, label: QR code image, widget: image, required: false }
+              - { name: receiptContact, label: Receipt confirmed by, widget: string, required: false }
+          - name: certificates
+            label: Certificates
+            widget: list
+            required: false
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: image, label: Scan or photo, widget: image }
+          - name: personalities
+            label: Honoured visitors
+            widget: list
+            required: false
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: title, label: Title, widget: string, required: false }
+              - { name: title_ur, label: Title (Urdu), widget: string, required: false }
+              - { name: date, label: Visit date, widget: string, required: false }
+              - { name: quote, label: Quote, widget: text, required: false }
+              - { name: quote_ur, label: Quote (Urdu), widget: text, required: false }
+              - { name: photo, label: Photo, widget: image, required: false }
+          - name: photos
+            label: Photos
+            widget: list
+            required: false
+            fields:
+              - { name: image, label: Photo, widget: image }
+              - { name: caption, label: Caption, widget: string, required: false }
+          - name: videos
+            label: YouTube videos
+            widget: list
+            required: false
+            fields:
+              - { name: title, label: Title, widget: string, required: false }
+              - { name: url, label: YouTube link, widget: string }

@@ -1,0 +1,6 @@
+---
+const { src, label, style = '', alt = '', zoom = false } = Astro.props;
+---
+{src
+  ? <img src={src} alt={alt || label} loading="lazy" style={style} {...(zoom ? { 'data-zoom': '' } : {})} />
+  : <div class="ph" style={style}>[{label}]</div>}

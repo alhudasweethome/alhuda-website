@@ -1,0 +1,46 @@
+---
+import { tr, L, pick } from '../i18n.js';
+const lang = Astro.props.lang || 'en';
+const t = tr(lang);
+const l = (p) => L(lang, p);
+import Layout from '../layouts/Layout.astro';
+import site from '../data/site.json';
+import { digits } from '../lib/util.js';
+const c = site.contact;
+const key = c.formKey || '';
+const action = key ? 'https://api.web3forms.com/submit' : (c.email ? `mailto:${c.email}` : '#');
+const wa = digits(c.whatsapp), tel = digits(c.phone);
+---
+<Layout lang={lang} title={t(`Contact`)}>
+<section class="sec"><div class="w g" style="gap:48px"><div><h2>{t(`Contact Us`)}</h2>
+  <p class="lead">{pick(c,'address',lang) || '[ADDRESS]'}, {t('Faisalabad')}<br>{t('Visiting hours')}: {pick(c,'hours',lang) || '[VISITING HOURS]'}<br>{t('Email')}: {c.email || '[EMAIL]'}</p>
+  <a class="btn" href={tel ? `tel:+${tel}` : '#'}>{t('Call')} <bdi>{c.phone || '[PHONE NUMBER]'}</bdi></a> <a class="btn" style="background:var(--green);color:#fff" href={wa ? `https://wa.me/${wa}` : '#'}>{t(`WhatsApp`)}</a></div>
+  {c.mapEmbed ? <iframe title="Map" src={c.mapEmbed} style="border:0;width:100%;height:360px;border-radius:16px" loading="lazy"></iframe> : <div class="ph" style="height:360px">[GOOGLE MAP]</div>}
+</div></section>
+<section class="sec" style="background:#fff"><div class="w" style="max-width:720px"><h2>{t(`Send us a message`)}</h2>
+  <form id="cf" class="form" method="post" action={action} enctype={key ? undefined : 'text/plain'} data-api={key ? 'yes' : ''} data-ok={t(`Thank you. Your message has been sent.`)} data-err={t(`Something went wrong. Please call or WhatsApp us.`)} data-wait={t(`Sending…`)}>
+    {key && <input type="hidden" name="access_key" value={key}>}
+    {key && <input type="hidden" name="subject" value="New message from Al-Huda Sweet Home website">}
+    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+    <label>{t(`Your name`)}<input name="name" dir="auto" required autocomplete="name"></label>
+    <label>{t(`Phone number (optional)`)}<input name="phone" type="tel" dir="ltr" autocomplete="tel"></label>
+    <label>{t(`Email (optional)`)}<input name="email" type="email" dir="ltr" autocomplete="email"></label>
+    <label>{t(`Message`)}<textarea name="message" dir="auto" rows="5" required></textarea></label>
+    <button class="btn" type="submit">{t(`Send Message`)}</button>
+    <p id="cf-msg" role="status" class="t"></p>
+  </form></div></section>
+<script is:inline>
+const f = document.getElementById('cf');
+if (f && f.dataset.api) f.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const m = document.getElementById('cf-msg'), b = f.querySelector('button');
+  b.disabled = true; m.textContent = f.dataset.wait;
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(f) });
+    if (!(await r.json()).success) throw 0;
+    f.reset(); m.textContent = f.dataset.ok;
+  } catch { m.textContent = f.dataset.err; }
+  b.disabled = false;
+});
+</script>
+</Layout>

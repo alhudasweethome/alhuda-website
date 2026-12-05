@@ -1,0 +1,47 @@
+---
+import { tr, L, pick } from '../i18n.js';
+const lang = Astro.props.lang || 'en';
+const t = tr(lang);
+const l = (p) => L(lang, p);
+import Layout from '../layouts/Layout.astro';
+import Img from '../components/Img.astro';
+import site from '../data/site.json';
+const { stats: st, owner, personalities, photos, certificates } = site;
+const stats = [[st.total, t(`Children in our care`)], [st.boys && st.girls ? `${st.boys} / ${st.girls}` : '', t(`Boys / Girls`)], [st.school, t(`In school`)], [st.quran, t(`In Quran and Hifz classes`)]];
+const pics = Array.from({ length: 6 }, (_, i) => photos[i]);
+const people = personalities.length ? personalities : Array.from({ length: 3 }, () => ({}));
+---
+<Layout lang={lang}>
+<section class="hero"><div class="w">
+  <div>
+    <h1>{t(`Every child deserves a loving home`)}</h1>
+    <p>{pick(site,'mission',lang) || '[ONE-LINE MISSION: how Al-Huda Sweet Home cares for, educates and raises orphaned children.]'}</p>
+    <a class="btn" href={l('/donate/')}>{t(`Donate Now`)}</a> <a class="btn2" href={l('/contact/')}>{t(`Contact Us`)}</a>
+  </div>
+  <Img src={photos[0]?.image} label="HERO PHOTO: children at the orphanage" style="height:380px;width:100%;object-fit:cover;border-radius:16px" />
+</div></section>
+<section style="background:#fff"><div class="w g" style="padding-top:48px;padding-bottom:48px;text-align:center;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+  {stats.map(([n, l]) => <div><p class="n">{n || '[000]'}</p><p class="t">{l}</p></div>)}
+</div></section>
+<section class="sec"><div class="w g" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;align-items:center">
+  <Img src={owner.photo} label="OWNER PORTRAIT PHOTO" style="height:420px;width:100%;object-fit:cover;border-radius:16px" />
+  <div><h2>{t(`A Message from Our Founder`)}</h2>
+    <p class="lead" style="white-space:pre-line">{pick(owner,'message',lang) || '[OWNER MESSAGE: why the orphanage was started and what it stands for. English and Urdu.]'}</p>
+    <strong style="color:var(--green)">{pick(owner,'name',lang) || '[OWNER NAME]'}{lang === 'ur' ? '، بانی' : ', Founder'}</strong></div>
+</div></section>
+<section class="sec" style="background:var(--sand)"><div class="w"><h2>{t(`Moments of Joy`)}</h2><p class="lead">{t(`Daily life, Eid and events at Al-Huda Sweet Home.`)}</p>
+  <div class="g pics">{pics.map((p) => <Img src={p?.image} alt={p?.caption} label="PHOTO" zoom />)}</div>
+  <p style="margin-top:32px"><a class="btn" href={l('/gallery/')}>{t(`View Full Gallery`)}</a></p></div></section>
+<section class="sec"><div class="w"><h2>{t(`Registered and Trusted`)}</h2><p class="lead">{t(`Our official registration and approvals.`)}</p>
+  <div class="g cards">{(certificates.length ? certificates : [{ title: 'Registration' }, { title: 'Tax exemption' }, { title: 'Government approval' }]).map((c) => <Img src={c.image} alt={c.title} label={`CERTIFICATE: ${c.title}`} zoom />)}</div>
+  <p style="margin-top:24px"><a href={l('/certificates/')}>{t(`All certificates`)}</a></p></div></section>
+<section class="sec" style="background:#fff"><div class="w"><h2>{t(`Honoured Visitors`)}</h2><p class="lead">{t(`Respected personalities who have visited and supported Al-Huda Sweet Home.`)}</p>
+  <div class="g">{people.map((p) => <div class="card">
+    {p.photo ? <img class="round" src={p.photo} alt={p.name} /> : <div class="ph round" style="padding:0;min-height:0;font-size:11px">[PHOTO]</div>}
+    <strong>{p.name || '[VISITOR NAME]'}</strong>
+    <p class="t">{pick(p,'title',lang) || '[TITLE]'}{p.date ? `, ${p.date}` : ''}</p>
+    <p class="t" style="margin-top:12px">{pick(p,'quote',lang) || '[SHORT QUOTE FROM VISITOR]'}</p></div>)}</div></div></section>
+<section class="cta"><div class="w" style="padding-top:72px;padding-bottom:72px"><h2>{t(`Your gift changes a child's life`)}</h2>
+  <p style="max-width:560px;margin:0 auto 28px;color:#E5EDE6;line-height:1.6">{t(`Every donation goes to food, education and care for our children.`)}</p>
+  <a class="btn" href={l('/donate/')}>{t(`Donate Now`)}</a></div></section>
+</Layout>
