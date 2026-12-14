@@ -3,35 +3,37 @@
     "phone": "",
     "whatsapp": "",
     "email": "",
-    "address": "",
+    "address": "132-B, Gulistan Colony, Millat Road, Faisalabad, Pakistan.",
     "hours": "",
-    "mapEmbed": "",
-    "formKey": "4d8a3dae-2bf2-49b8-ac18-fa9475f5f8d5"
+    "mapEmbed": " https://goo.gl/maps/9oyvYPTPTfpRvJHB8?g_st=aw",
+    "formKey": "4d8a3dae-2bf2-49b8-ac18-fa9475f5f8d5",
+    "address_ur": "132-بی گلستان کالونی ملت روڈ فیصل آباد پاکستان"
   },
   "photos": [],
   "mission": "",
   "personalities": [],
   "social": {
-    "facebook": "",
+    "facebook": "https://www.facebook.com/share/g/17iVrG7rwK/",
     "instagram": "",
-    "tiktok": "",
-    "youtube": ""
+    "tiktok": "https://www.tiktok.com/@alhuda.sweet.home.nni489",
+    "youtube": "https://youtube.com/@informertv758?si=aTTGtS7tH-1R-_2Y"
   },
   "tagline": "",
   "owner": {
-    "name": "",
+    "name": "Dr. Muhammad Naveed Iqbal",
     "photo": "",
-    "message": ""
+    "message": "",
+    "name_ur": "ڈاکٹرمحمد نوید اقبال"
   },
   "videos": [],
   "certificates": [],
   "bank": {
-    "bankName": "",
-    "accountTitle": "",
-    "accountNumber": "",
-    "iban": "",
-    "jazzcash": "",
-    "easypaisa": "",
+    "bankName": "United Bank Limited (UBL)",
+    "accountTitle": "Muhammad Naveed Iqbal",
+    "accountNumber": "Account No.: 213139315   Branch code: 0581",
+    "iban": "PK41UNIL0109000213139315         ",
+    "jazzcash": "03007938510",
+    "easypaisa": "03007938510",
     "qr": "",
     "receiptContact": ""
   },
