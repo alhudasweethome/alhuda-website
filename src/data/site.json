@@ -11,6 +11,10 @@
   },
   "photos": [
     {
+      "image": "/uploads/hero_image.jpeg",
+      "caption": "Our Kids Our Stars"
+    },
+    {
       "image": "/uploads/inauguration.jpeg",
       "caption": "Inauguration by Maulana Tariq Jameel."
     },
