@@ -40,7 +40,29 @@
     }
   ],
   "mission": "Iqbal Al-Huda Orphanage: From a Thought to a Mission\n\nEstablished in 2023, Iqbal Al-Huda Orphanage is the realization of Dr. Muhammad Naveed Iqbal's long-held wish to care for an orphaned child. He believed that no child should be denied education, love, protection, or a brighter future for lack of parents or family support. His desire to help a single orphan gradually grew into a firm commitment and a collective mission.\n\nToday, the orphanage is far more than a residence. It is a home of hope, compassion, security, and opportunity, where children feel valued, loved, and empowered to pursue their dreams, knowing that being an orphan is neither a weakness nor a barrier to greatness. What began with one child is now a noble mission to transform the lives of many.",
-  "personalities": [],
+  "personalities": [
+    {
+      "name": "Maulana Tariq Jameel",
+      "photo": "/uploads/tariq_jameel.jfif",
+      "title": "Renowned Islamic Scholar",
+      "title_ur": "مشہور اسلامی مبلغ اور عالم دین",
+      "date": "28-04-2025"
+    },
+    {
+      "name": "Qaisar Ahmed Shiekh",
+      "title": "Fardel Minister",
+      "title_ur": "وفاقی وزیر",
+      "photo": "/uploads/qaisar-ahmed-shiekh.jpg",
+      "date": "30-11-2026"
+    },
+    {
+      "name": "Dr. Najma Afzal Khan",
+      "title": "Renowned Political and Social Worker",
+      "title_ur": "معروف سیاسی اور سماجی شخصیت  ",
+      "date": "05-02-2025",
+      "photo": "/uploads/dr_najma_afzal.jfif"
+    }
+  ],
   "social": {
     "facebook": "https://www.facebook.com/share/g/17iVrG7rwK/",
     "instagram": "",
